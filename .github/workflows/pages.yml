@@ -16,6 +16,16 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: List workspace (diagnostic)
+        run: |
+          pwd
+          echo '--- root ls ---'
+          ls -la
+          echo '--- SudokuGame ls ---'
+          if [ -d SudokuGame ]; then ls -la SudokuGame; else echo 'SudokuGame folder not present'; fi
+          echo '--- head of SudokuGame/index.html (if present) ---'
+          if [ -f SudokuGame/index.html ]; then sed -n '1,60p' SudokuGame/index.html; else echo 'index.html not present'; fi
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v1
         with:
